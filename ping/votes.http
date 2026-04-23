@@ -1,0 +1,31 @@
+### Upvote a resource
+POST http://localhost:5000/api/v1/votes/resources/RESOURCE_ID_HERE
+Authorization: Bearer YOUR_ACCESS_TOKEN_HERE
+Content-Type: application/json
+
+{
+  "type": "upvote"
+}
+
+###
+
+### Downvote a resource
+POST http://localhost:5000/api/v1/votes/resources/RESOURCE_ID_HERE
+Authorization: Bearer YOUR_ACCESS_TOKEN_HERE
+Content-Type: application/json
+
+{
+  "type": "downvote"
+}
+
+###
+
+### Check vote status on a resource
+GET http://localhost:5000/api/v1/votes/resources/RESOURCE_ID_HERE
+Authorization: Bearer YOUR_ACCESS_TOKEN_HERE
+
+###
+
+### Remove vote from a resource
+DELETE http://localhost:5000/api/v1/votes/resources/RESOURCE_ID_HERE
+Authorization: Bearer YOUR_ACCESS_TOKEN_HERE

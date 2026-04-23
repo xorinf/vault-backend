@@ -1,0 +1,42 @@
+### Get comments for a resource (public)
+GET http://localhost:5000/api/v1/comments/resources/RESOURCE_ID_HERE?page=1&limit=20
+
+###
+
+### Add a comment to a resource
+POST http://localhost:5000/api/v1/comments/resources/RESOURCE_ID_HERE
+Authorization: Bearer YOUR_ACCESS_TOKEN_HERE
+Content-Type: application/json
+
+{
+  "content": "These notes are really helpful, thanks for sharing!"
+}
+
+###
+
+### Reply to a comment (threaded)
+POST http://localhost:5000/api/v1/comments/resources/RESOURCE_ID_HERE
+Authorization: Bearer YOUR_ACCESS_TOKEN_HERE
+Content-Type: application/json
+
+{
+  "content": "Glad you found them useful!",
+  "parentComment": "PARENT_COMMENT_ID_HERE"
+}
+
+###
+
+### Edit a comment (author only)
+PUT http://localhost:5000/api/v1/comments/COMMENT_ID_HERE
+Authorization: Bearer YOUR_ACCESS_TOKEN_HERE
+Content-Type: application/json
+
+{
+  "content": "Updated: These notes are incredibly helpful!"
+}
+
+###
+
+### Delete a comment (author or admin)
+DELETE http://localhost:5000/api/v1/comments/COMMENT_ID_HERE
+Authorization: Bearer YOUR_ACCESS_TOKEN_HERE
